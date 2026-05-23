@@ -1,0 +1,38 @@
+services:
+  api:
+    build: .
+    container_name: reembolso360-api
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/reembolso360
+      SPRING_DATASOURCE_USERNAME: reembolso360
+      SPRING_DATASOURCE_PASSWORD: reembolso360
+      JWT_SECRET: reembolso360-local-compose-secret-change-before-production-2026
+      RECEIPTS_UPLOAD_DIR: /app/uploads/receipts
+    volumes:
+      - receipts:/app/uploads/receipts
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: reembolso360-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: reembolso360
+      POSTGRES_USER: reembolso360
+      POSTGRES_PASSWORD: reembolso360
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reembolso360 -d reembolso360"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
+  receipts:

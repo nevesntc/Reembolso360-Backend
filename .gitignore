@@ -1,0 +1,18 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+*.tmp
+.DS_Store
+
+# Local environment/secrets
+.env
+.env.*
+!.env.example
+
+# Local uploaded receipts. Keep only the folder placeholder.
+uploads/**
+!uploads/
+!uploads/receipts/
+!uploads/receipts/.gitkeep
